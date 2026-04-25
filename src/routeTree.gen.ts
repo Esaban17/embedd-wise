@@ -15,6 +15,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard.index'
 import { Route as EmbedBotIdRouteImport } from './routes/embed.$botId'
+import { Route as DashboardBotIdRouteImport } from './routes/dashboard.$botId'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApiPublicWidgetConfigRouteImport } from './routes/api/public/widget..config'
 import { Route as ApiPublicWidgetChatRouteImport } from './routes/api/public/widget..chat'
@@ -50,6 +51,11 @@ const EmbedBotIdRoute = EmbedBotIdRouteImport.update({
   path: '/embed/$botId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardBotIdRoute = DashboardBotIdRouteImport.update({
+  id: '/$botId',
+  path: '/$botId',
+  getParentRoute: () => DashboardRoute,
+} as any)
 const ApiChatRoute = ApiChatRouteImport.update({
   id: '/api/chat',
   path: '/api/chat',
@@ -77,6 +83,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof DashboardRouteWithChildren
   '/widget.js': typeof WidgetDotjsRoute
   '/api/chat': typeof ApiChatRoute
+  '/dashboard/$botId': typeof DashboardBotIdRoute
   '/embed/$botId': typeof EmbedBotIdRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/api/public/demo/chat': typeof ApiPublicDemoChatRoute
@@ -88,6 +95,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/widget.js': typeof WidgetDotjsRoute
   '/api/chat': typeof ApiChatRoute
+  '/dashboard/$botId': typeof DashboardBotIdRoute
   '/embed/$botId': typeof EmbedBotIdRoute
   '/dashboard': typeof DashboardIndexRoute
   '/api/public/demo/chat': typeof ApiPublicDemoChatRoute
@@ -101,6 +109,7 @@ export interface FileRoutesById {
   '/dashboard': typeof DashboardRouteWithChildren
   '/widget.js': typeof WidgetDotjsRoute
   '/api/chat': typeof ApiChatRoute
+  '/dashboard/$botId': typeof DashboardBotIdRoute
   '/embed/$botId': typeof EmbedBotIdRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/api/public/demo/chat': typeof ApiPublicDemoChatRoute
@@ -115,6 +124,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/widget.js'
     | '/api/chat'
+    | '/dashboard/$botId'
     | '/embed/$botId'
     | '/dashboard/'
     | '/api/public/demo/chat'
@@ -126,6 +136,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/widget.js'
     | '/api/chat'
+    | '/dashboard/$botId'
     | '/embed/$botId'
     | '/dashboard'
     | '/api/public/demo/chat'
@@ -138,6 +149,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/widget.js'
     | '/api/chat'
+    | '/dashboard/$botId'
     | '/embed/$botId'
     | '/dashboard/'
     | '/api/public/demo/chat'
@@ -201,6 +213,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EmbedBotIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dashboard/$botId': {
+      id: '/dashboard/$botId'
+      path: '/$botId'
+      fullPath: '/dashboard/$botId'
+      preLoaderRoute: typeof DashboardBotIdRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/api/chat': {
       id: '/api/chat'
       path: '/api/chat'
@@ -233,10 +252,12 @@ declare module '@tanstack/react-router' {
 }
 
 interface DashboardRouteChildren {
+  DashboardBotIdRoute: typeof DashboardBotIdRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
 }
 
 const DashboardRouteChildren: DashboardRouteChildren = {
+  DashboardBotIdRoute: DashboardBotIdRoute,
   DashboardIndexRoute: DashboardIndexRoute,
 }
 
