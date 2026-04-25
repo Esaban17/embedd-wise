@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WidgetDotjsRouteImport } from './routes/widget[.]js'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as EmbedBotIdRouteImport } from './routes/embed.$botId'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApiPublicWidgetConfigRouteImport } from './routes/api/public/widget..config'
 import { Route as ApiPublicWidgetChatRouteImport } from './routes/api/public/widget..chat'
@@ -23,6 +24,11 @@ const WidgetDotjsRoute = WidgetDotjsRouteImport.update({
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmbedBotIdRoute = EmbedBotIdRouteImport.update({
+  id: '/embed/$botId',
+  path: '/embed/$botId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiChatRoute = ApiChatRouteImport.update({
@@ -45,6 +51,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/widget.js': typeof WidgetDotjsRoute
   '/api/chat': typeof ApiChatRoute
+  '/embed/$botId': typeof EmbedBotIdRoute
   '/api/public/widget/chat': typeof ApiPublicWidgetChatRoute
   '/api/public/widget/config': typeof ApiPublicWidgetConfigRoute
 }
@@ -52,6 +59,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/widget.js': typeof WidgetDotjsRoute
   '/api/chat': typeof ApiChatRoute
+  '/embed/$botId': typeof EmbedBotIdRoute
   '/api/public/widget/chat': typeof ApiPublicWidgetChatRoute
   '/api/public/widget/config': typeof ApiPublicWidgetConfigRoute
 }
@@ -60,6 +68,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/widget.js': typeof WidgetDotjsRoute
   '/api/chat': typeof ApiChatRoute
+  '/embed/$botId': typeof EmbedBotIdRoute
   '/api/public/widget/chat': typeof ApiPublicWidgetChatRoute
   '/api/public/widget/config': typeof ApiPublicWidgetConfigRoute
 }
@@ -69,6 +78,7 @@ export interface FileRouteTypes {
     | '/'
     | '/widget.js'
     | '/api/chat'
+    | '/embed/$botId'
     | '/api/public/widget/chat'
     | '/api/public/widget/config'
   fileRoutesByTo: FileRoutesByTo
@@ -76,6 +86,7 @@ export interface FileRouteTypes {
     | '/'
     | '/widget.js'
     | '/api/chat'
+    | '/embed/$botId'
     | '/api/public/widget/chat'
     | '/api/public/widget/config'
   id:
@@ -83,6 +94,7 @@ export interface FileRouteTypes {
     | '/'
     | '/widget.js'
     | '/api/chat'
+    | '/embed/$botId'
     | '/api/public/widget/chat'
     | '/api/public/widget/config'
   fileRoutesById: FileRoutesById
@@ -91,6 +103,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   WidgetDotjsRoute: typeof WidgetDotjsRoute
   ApiChatRoute: typeof ApiChatRoute
+  EmbedBotIdRoute: typeof EmbedBotIdRoute
   ApiPublicWidgetChatRoute: typeof ApiPublicWidgetChatRoute
   ApiPublicWidgetConfigRoute: typeof ApiPublicWidgetConfigRoute
 }
@@ -109,6 +122,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/embed/$botId': {
+      id: '/embed/$botId'
+      path: '/embed/$botId'
+      fullPath: '/embed/$botId'
+      preLoaderRoute: typeof EmbedBotIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/chat': {
@@ -139,6 +159,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   WidgetDotjsRoute: WidgetDotjsRoute,
   ApiChatRoute: ApiChatRoute,
+  EmbedBotIdRoute: EmbedBotIdRoute,
   ApiPublicWidgetChatRoute: ApiPublicWidgetChatRoute,
   ApiPublicWidgetConfigRoute: ApiPublicWidgetConfigRoute,
 }
