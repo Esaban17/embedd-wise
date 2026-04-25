@@ -77,7 +77,11 @@ function BotPage() {
     const content = await file.text();
     toast.loading("Procesando…", { id: "ing" });
     try {
-      const r = await ingestFn({ data: { botId, filename: file.name, content } });
+      const { data: sess } = await supabase.auth.getSession();
+      const token = sess.session?.access_token ?? "";
+      const headers = { Authorization: `Bearer ${token}` };
+
+      const r = await ingestFn({ data: { botId, filename: file.name, content }, headers });
       if (r.ok) toast.success(`Indexado: ${r.chunks} fragmentos`, { id: "ing" });
       else toast.error(r.error ?? "Error", { id: "ing" });
       loadDocs();
@@ -89,7 +93,11 @@ function BotPage() {
   const onDelete = async (id: string) => {
     if (!confirm("¿Eliminar este documento?")) return;
     try {
-      await deleteFn({ data: { documentId: id } });
+      const { data: sess } = await supabase.auth.getSession();
+      const token = sess.session?.access_token ?? "";
+      const headers = { Authorization: `Bearer ${token}` };
+
+      await deleteFn({ data: { documentId: id }, headers });
       toast.success("Eliminado");
       loadDocs();
     } catch (e: any) { toast.error(e?.message ?? "Error"); }
