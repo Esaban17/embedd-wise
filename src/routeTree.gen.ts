@@ -9,9 +9,17 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as WidgetDotjsRouteImport } from './routes/widget[.]js'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as ApiPublicWidgetConfigRouteImport } from './routes/api/public/widget..config'
+import { Route as ApiPublicWidgetChatRouteImport } from './routes/api/public/widget..chat'
 
+const WidgetDotjsRoute = WidgetDotjsRouteImport.update({
+  id: '/widget.js',
+  path: '/widget.js',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -22,35 +30,80 @@ const ApiChatRoute = ApiChatRouteImport.update({
   path: '/api/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicWidgetConfigRoute = ApiPublicWidgetConfigRouteImport.update({
+  id: '/api/public/widget/config',
+  path: '/api/public/widget/config',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicWidgetChatRoute = ApiPublicWidgetChatRouteImport.update({
+  id: '/api/public/widget/chat',
+  path: '/api/public/widget/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/widget.js': typeof WidgetDotjsRoute
   '/api/chat': typeof ApiChatRoute
+  '/api/public/widget/chat': typeof ApiPublicWidgetChatRoute
+  '/api/public/widget/config': typeof ApiPublicWidgetConfigRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/widget.js': typeof WidgetDotjsRoute
   '/api/chat': typeof ApiChatRoute
+  '/api/public/widget/chat': typeof ApiPublicWidgetChatRoute
+  '/api/public/widget/config': typeof ApiPublicWidgetConfigRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/widget.js': typeof WidgetDotjsRoute
   '/api/chat': typeof ApiChatRoute
+  '/api/public/widget/chat': typeof ApiPublicWidgetChatRoute
+  '/api/public/widget/config': typeof ApiPublicWidgetConfigRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/chat'
+  fullPaths:
+    | '/'
+    | '/widget.js'
+    | '/api/chat'
+    | '/api/public/widget/chat'
+    | '/api/public/widget/config'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/chat'
-  id: '__root__' | '/' | '/api/chat'
+  to:
+    | '/'
+    | '/widget.js'
+    | '/api/chat'
+    | '/api/public/widget/chat'
+    | '/api/public/widget/config'
+  id:
+    | '__root__'
+    | '/'
+    | '/widget.js'
+    | '/api/chat'
+    | '/api/public/widget/chat'
+    | '/api/public/widget/config'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  WidgetDotjsRoute: typeof WidgetDotjsRoute
   ApiChatRoute: typeof ApiChatRoute
+  ApiPublicWidgetChatRoute: typeof ApiPublicWidgetChatRoute
+  ApiPublicWidgetConfigRoute: typeof ApiPublicWidgetConfigRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/widget.js': {
+      id: '/widget.js'
+      path: '/widget.js'
+      fullPath: '/widget.js'
+      preLoaderRoute: typeof WidgetDotjsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -65,12 +118,29 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/widget/config': {
+      id: '/api/public/widget/config'
+      path: '/api/public/widget/config'
+      fullPath: '/api/public/widget/config'
+      preLoaderRoute: typeof ApiPublicWidgetConfigRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/widget/chat': {
+      id: '/api/public/widget/chat'
+      path: '/api/public/widget/chat'
+      fullPath: '/api/public/widget/chat'
+      preLoaderRoute: typeof ApiPublicWidgetChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  WidgetDotjsRoute: WidgetDotjsRoute,
   ApiChatRoute: ApiChatRoute,
+  ApiPublicWidgetChatRoute: ApiPublicWidgetChatRoute,
+  ApiPublicWidgetConfigRoute: ApiPublicWidgetConfigRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

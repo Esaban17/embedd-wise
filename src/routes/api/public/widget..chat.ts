@@ -22,7 +22,7 @@ const Body = z.object({
     .max(40),
 });
 
-export const Route = createFileRoute("/api/public/widget/$botId/chat")({
+export const Route = createFileRoute("/api/public/widget/chat")({
   server: {
     handlers: {
       OPTIONS: async () => new Response(null, { status: 204, headers: cors }),

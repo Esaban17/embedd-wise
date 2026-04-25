@@ -7,7 +7,7 @@ const cors = {
   "Access-Control-Allow-Headers": "Content-Type",
 };
 
-export const Route = createFileRoute("/api/public/widget/$botId/config")({
+export const Route = createFileRoute("/api/public/widget/config")({
   server: {
     handlers: {
       OPTIONS: async () => new Response(null, { status: 204, headers: cors }),
