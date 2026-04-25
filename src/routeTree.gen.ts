@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WidgetDotjsRouteImport } from './routes/widget[.]js'
+import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as EmbedBotIdRouteImport } from './routes/embed.$botId'
@@ -21,6 +22,11 @@ import { Route as ApiPublicDemoChatRouteImport } from './routes/api/public/demo.
 const WidgetDotjsRoute = WidgetDotjsRouteImport.update({
   id: '/widget.js',
   path: '/widget.js',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -62,6 +68,7 @@ const ApiPublicDemoChatRoute = ApiPublicDemoChatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/dashboard': typeof DashboardRoute
   '/widget.js': typeof WidgetDotjsRoute
   '/api/chat': typeof ApiChatRoute
   '/embed/$botId': typeof EmbedBotIdRoute
@@ -72,6 +79,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/dashboard': typeof DashboardRoute
   '/widget.js': typeof WidgetDotjsRoute
   '/api/chat': typeof ApiChatRoute
   '/embed/$botId': typeof EmbedBotIdRoute
@@ -83,6 +91,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/dashboard': typeof DashboardRoute
   '/widget.js': typeof WidgetDotjsRoute
   '/api/chat': typeof ApiChatRoute
   '/embed/$botId': typeof EmbedBotIdRoute
@@ -95,6 +104,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/dashboard'
     | '/widget.js'
     | '/api/chat'
     | '/embed/$botId'
@@ -105,6 +115,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/dashboard'
     | '/widget.js'
     | '/api/chat'
     | '/embed/$botId'
@@ -115,6 +126,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/auth'
+    | '/dashboard'
     | '/widget.js'
     | '/api/chat'
     | '/embed/$botId'
@@ -126,6 +138,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthRoute: typeof AuthRoute
+  DashboardRoute: typeof DashboardRoute
   WidgetDotjsRoute: typeof WidgetDotjsRoute
   ApiChatRoute: typeof ApiChatRoute
   EmbedBotIdRoute: typeof EmbedBotIdRoute
@@ -141,6 +154,13 @@ declare module '@tanstack/react-router' {
       path: '/widget.js'
       fullPath: '/widget.js'
       preLoaderRoute: typeof WidgetDotjsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -198,6 +218,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRoute,
+  DashboardRoute: DashboardRoute,
   WidgetDotjsRoute: WidgetDotjsRoute,
   ApiChatRoute: ApiChatRoute,
   EmbedBotIdRoute: EmbedBotIdRoute,
