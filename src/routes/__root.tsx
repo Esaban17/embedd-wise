@@ -36,13 +36,19 @@ export const Route = createRootRoute({
         content:
           "Sube tus documentos, copia el snippet y obtén un asistente AI inteligente, embebible en cualquier sitio web.",
       },
-      { property: "og:title", content: "Helio — Asistente AI para tu sitio web" },
+      { property: "og:title", content: "Helio — Asistente AI para tu sitio web en 5 minutos" },
       {
         property: "og:description",
         content: "Asistente AI inteligente, embebible en cualquier sitio web en 5 minutos.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: "Helio — Asistente AI para tu sitio web en 5 minutos" },
+      { name: "description", content: "An AI-powered chatbot widget for websites, allowing businesses to embed custom knowledge bases." },
+      { property: "og:description", content: "An AI-powered chatbot widget for websites, allowing businesses to embed custom knowledge bases." },
+      { name: "twitter:description", content: "An AI-powered chatbot widget for websites, allowing businesses to embed custom knowledge bases." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/39e0dac3-7056-44b3-bfb1-fcfd7a1d5c19/id-preview-29f49809--a073d7dd-f041-48bd-a974-423110b42165.lovable.app-1777134038512.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/39e0dac3-7056-44b3-bfb1-fcfd7a1d5c19/id-preview-29f49809--a073d7dd-f041-48bd-a974-423110b42165.lovable.app-1777134038512.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
